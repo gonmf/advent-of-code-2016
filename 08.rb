@@ -1,5 +1,3 @@
-require 'set'
-
 # problems 1
 
 input = File.read('08.input')
