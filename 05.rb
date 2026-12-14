@@ -1,4 +1,3 @@
-require 'set'
 require 'digest'
 
 # problem 1 & 2
