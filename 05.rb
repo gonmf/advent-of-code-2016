@@ -1,6 +1,6 @@
 require 'digest'
 
-# problem 1 & 2
+# problems 1 & 2
 
 input = File.read('05.input')
 

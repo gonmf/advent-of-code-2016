@@ -1,6 +1,6 @@
 require 'set'
 
-# problems 1
+# problem 1
 
 input = File.read('09.input')
 
