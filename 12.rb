@@ -1,5 +1,3 @@
-require 'set'
-
 # problem 1
 
 input = File.read('12.input')
@@ -18,9 +16,7 @@ def run_program(instructions, registers)
   idx = 0
 
   while idx < instructions.count
-    # p registers
     line = instructions[idx]
-    # puts "< #{line}"
     idx += 1
 
     parts = line.split(' ')
