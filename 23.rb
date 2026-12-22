@@ -2,10 +2,12 @@
 
 input = File.read('23.input')
 
-instructions = input.split("\n")
-
 def is_register_name(name)
-  'abcd'.include?(name)
+  name == 'a' || name == 'b' || name == 'c' || name == 'd'
+end
+
+instructions = input.split("\n").map do |line|
+  line.split(' ').map.with_index { |v, i| i == 0 || is_register_name(v) ? v : v.to_i }
 end
 
 def value_of(registers, register_or_value)
@@ -20,11 +22,18 @@ def run_program(instructions, registers)
   idx = 0
 
   while idx < instructions.count
-    line = instructions[idx]
+    parts = instructions[idx]
     idx += 1
 
-    parts = line.split(' ')
-
+    if parts[0] == 'special'
+      a, b, c, d = registers
+      a = b * a
+      b -= 1
+      c = b * 2
+      d = 0
+      registers = [a, b, c, d]
+      next
+    end
     if parts[0] == 'cpy'
       if is_register_name(parts[2])
         registers[parts[2].ord - 'a'.ord] = value_of(registers, parts[1])
@@ -51,22 +60,20 @@ def run_program(instructions, registers)
     end
     if parts[0] == 'tgl'
       insidx = idx - 1 + value_of(registers, parts[1])
-      ins = instructions[insidx]
-      next if ins.nil?
-
-      insp = ins.split(' ')
+      insp = instructions[insidx]
+      next if insp.nil?
 
       if insp.count == 2
         if insp[0] == 'inc'
-          instructions[insidx] = 'dec' + instructions[insidx].slice(3, instructions[insidx].size)
+          insp[0] = 'dec'
         else
-          instructions[insidx] = 'inc' + instructions[insidx].slice(3, instructions[insidx].size)
+          insp[0] = 'inc'
         end
       else
         if insp[0] == 'jnz'
-          instructions[insidx] = 'cpy' + instructions[insidx].slice(3, instructions[insidx].size)
+          insp[0] = 'cpy'
         else
-          instructions[insidx] = 'jnz' + instructions[insidx].slice(3, instructions[insidx].size)
+          insp[0] = 'jnz'
         end
       end
       next
@@ -76,7 +83,7 @@ def run_program(instructions, registers)
   registers
 end
 
-puts run_program(instructions, [7, 0, 0, 0])[0]
+puts run_program(instructions.map { |l| l.dup }, [7, 0, 0, 0])[0]
 
 # problem 2
 
