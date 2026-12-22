@@ -42,3 +42,20 @@ while elve_found.nil?
 end
 
 puts elve_found
+
+# problem 2
+
+s = 0
+(10..nr_elves).each do |v|
+  if s + 2 == v
+    s = v
+  elsif s + 2 > v
+    s = 1
+  elsif s >= v / 2
+    s += 2
+  else
+    s += 1
+  end
+end
+
+puts s
